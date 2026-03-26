@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Catapult Content — Wir catapultieren deine Marke nach vorne!</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#111110;
+  --white:#ffffff;
+  --bg:#f5f3ef;
+  --orange:#e8571e;
+  --orange-h:#cc4510;
+  --gray:#2e2e2e;
+  --muted:#888880;
+  --card-bg:#f0ede8;
+  --dark-bg:#1a1714;
+}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--black);font-family:'Inter',sans-serif;overflow-x:hidden}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 5%;
+  background:rgba(255,255,255,0.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(0,0,0,0.06);
+}
+.nav-logo{display:flex;align-items:center;gap:0.5rem;font-family:'Syne',sans-serif;font-weight:800;font-size:1.15rem;letter-spacing:-0.02em}
+.logo-mark{
+  width:32px;height:32px;
+  background:var(--orange);
+  border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+}
+.logo-mark svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round}
+.nav-links{display:flex;align-items:center;gap:2rem}
+.nav-links a{color:var(--gray);text-decoration:none;font-size:0.88rem;font-weight:500;transition:color 0.2s}
+.nav-links a:hover{color:var(--orange)}
+.nav-cta{
+  background:var(--orange);color:#fff;
+  font-family:'Inter',sans-serif;font-weight:600;font-size:0.88rem;
+  padding:0.65rem 1.4rem;border:none;cursor:pointer;
+  border-radius:6px;text-decoration:none;transition:background 0.2s;
+}
+.nav-cta:hover{background:var(--orange-h)}
+.nav-mobile-hide{display:flex}
+
+/* HERO */
+#hero{
+  min-height:100vh;
+  background:var(--bg);
+  padding:9rem 5% 5rem;
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.hero-wave{
+  position:absolute;top:0;right:0;bottom:0;left:0;
+  pointer-events:none;overflow:hidden;
+}
+.hero-wave svg{position:absolute;right:-5%;top:50%;transform:translateY(-50%);width:60%;opacity:0.55}
+
+/* Animated rising bars */
+.hero-bars{
+  position:absolute;bottom:0;right:8%;
+  display:flex;align-items:flex-end;gap:14px;height:240px;
+  opacity:0.12;
+}
+.hbar{width:28px;background:var(--orange);border-radius:4px 4px 0 0;transform:scaleY(0);transform-origin:bottom;animation:riseBar 1.2s ease forwards}
+@keyframes riseBar{to{transform:scaleY(1)}}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  font-size:0.8rem;font-weight:600;letter-spacing:0.04em;
+  color:var(--black);margin-bottom:1.6rem;
+}
+.badge-avatars{display:flex}
+.badge-avatar{
+  width:28px;height:28px;border-radius:50%;
+  border:2px solid var(--bg);
+  background:var(--orange);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.6rem;color:#fff;font-weight:700;
+  margin-right:-8px;
+}
+.badge-avatar:last-child{margin-right:0}
+.badge-text{margin-left:14px}
+.badge-text strong{color:var(--orange)}
+
+h1{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:clamp(3rem,7.5vw,6.5rem);
+  line-height:1.0;letter-spacing:-0.03em;
+  max-width:860px;margin-bottom:1.5rem;
+  position:relative;z-index:1;
+}
+h1 .o{color:var(--orange)}
+.hero-sub{
+  font-size:1.1rem;color:var(--muted);font-weight:400;
+  max-width:520px;margin-bottom:2.5rem;line-height:1.7;
+  position:relative;z-index:1;
+}
+.btn-cta{
+  display:inline-block;
+  background:var(--orange);color:#fff;
+  font-weight:600;font-size:1rem;
+  padding:1rem 2.2rem;border-radius:8px;
+  border:none;cursor:pointer;text-decoration:none;
+  transition:background 0.2s, transform 0.15s;
+  position:relative;z-index:1;
+}
+.btn-cta:hover{background:var(--orange-h);transform:translateY(-2px)}
+
+/* Logo band */
+#logos{
+  background:var(--black);
+  padding:1.4rem 5%;
+  overflow:hidden;
+  position:relative;
+}
+.logos-label{
+  font-size:0.78rem;color:rgba(255,255,255,0.4);
+  font-weight:500;letter-spacing:0.06em;text-transform:uppercase;
+  display:inline-block;margin-right:2rem;white-space:nowrap;vertical-align:middle;
+}
+.logos-track{
+  display:inline-flex;align-items:center;gap:3rem;
+  animation:scrollLogos 22s linear infinite;
+  white-space:nowrap;
+}
+.logos-track span{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:1rem;color:rgba(255,255,255,0.35);
+  letter-spacing:0.06em;text-transform:uppercase;
+}
+@keyframes scrollLogos{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTION SHARED */
+section{padding:7rem 5%}
+.sec-label{
+  display:flex;align-items:center;gap:0.7rem;
+  font-size:0.78rem;font-weight:600;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--orange);margin-bottom:1.4rem;
+}
+.sec-label::before,.sec-label::after{content:'';display:block;height:1px;width:1.8rem;background:var(--orange)}
+h2{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:clamp(2rem,4.5vw,3.4rem);
+  line-height:1.08;letter-spacing:-0.025em;
+  margin-bottom:1rem;
+}
+h2 .o{color:var(--orange)}
+
+/* CASE STUDIES */
+#cases{background:var(--white)}
+.cases-header{text-align:center;max-width:680px;margin:0 auto 4rem}
+.cases-header .sec-label{justify-content:center}
+.cases-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;
+}
+.case-card{
+  background:var(--card-bg);
+  border-radius:14px;overflow:hidden;
+  transition:transform 0.25s,box-shadow 0.25s;
+}
+.case-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,0.10)}
+.case-thumb{
+  background:var(--black);height:200px;
+  position:relative;display:flex;align-items:center;justify-content:center;
+}
+.play-btn{
+  width:50px;height:50px;background:rgba(255,255,255,0.18);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(255,255,255,0.25);
+  transition:background 0.2s;cursor:pointer;
+}
+.play-btn svg{width:18px;height:18px;fill:#fff;margin-left:3px}
+.case-card:hover .play-btn{background:rgba(255,255,255,0.28)}
+.case-views{
+  position:absolute;bottom:12px;left:12px;
+  background:rgba(0,0,0,0.65);color:#fff;
+  font-size:0.78rem;font-weight:600;
+  padding:0.3rem 0.7rem;border-radius:20px;
+  display:flex;align-items:center;gap:0.35rem;
+}
+.case-views::before{content:'↗';color:var(--orange);font-size:0.7rem}
+.case-body{padding:1.4rem}
+.case-body h3{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:1rem;line-height:1.3}
+.case-bullets{list-style:none;display:flex;flex-direction:column;gap:0.7rem}
+.case-bullets li{
+  display:flex;align-items:flex-start;gap:0.6rem;
+  font-size:0.85rem;color:var(--gray);line-height:1.5;
+  padding-bottom:0.7rem;border-bottom:1px solid rgba(0,0,0,0.07);
+}
+.case-bullets li:last-child{border-bottom:none;padding-bottom:0}
+.case-bullets li::before{
+  content:'';min-width:8px;height:8px;
+  background:var(--orange);border-radius:50%;margin-top:5px;
+}
+.cases-cta{text-align:center;margin-top:3rem}
+.btn-outline{
+  display:inline-block;background:var(--orange);color:#fff;
+  font-weight:600;font-size:1rem;
+  padding:1rem 2.4rem;border-radius:8px;
+  border:none;cursor:pointer;text-decoration:none;
+  transition:background 0.2s;
+}
+.btn-outline:hover{background:var(--orange-h)}
+
+/* PROCESS */
+#prozess{background:var(--bg)}
+.prozess-header{max-width:640px;margin-bottom:4rem}
+.prozess-steps{display:flex;flex-direction:column;gap:1.5rem}
+.prozess-step{
+  background:var(--white);border-radius:14px;
+  display:grid;grid-template-columns:1fr 1fr;
+  overflow:hidden;min-height:220px;
+  transition:transform 0.2s;
+}
+.prozess-step:hover{transform:translateX(4px)}
+.step-content{padding:2.5rem 2.5rem;display:flex;flex-direction:column;justify-content:space-between}
+.step-num{
+  font-family:'Syne',sans-serif;font-weight:800;
+  color:var(--orange);font-size:0.9rem;margin-bottom:0.8rem;
+  display:flex;align-items:center;gap:0.5rem;
+}
+.step-num::after{content:'—';color:rgba(0,0,0,0.15)}
+.step-content h3{font-family:'Syne',sans-serif;font-weight:700;font-size:1.35rem;margin-bottom:0.7rem;line-height:1.2}
+.step-content p{font-size:0.9rem;color:var(--muted);line-height:1.7;margin-bottom:1.2rem}
+.step-tags{display:flex;flex-wrap:wrap;gap:0.5rem}
+.stag{
+  font-size:0.75rem;font-weight:500;
+  border:1px solid rgba(232,87,30,0.3);
+  color:var(--orange);padding:0.25rem 0.8rem;border-radius:20px;
+}
+.step-img{
+  background:var(--card-bg);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;position:relative;
+}
+.step-img-placeholder{
+  width:100%;height:100%;
+  background:linear-gradient(135deg, var(--card-bg) 0%, #e8e4dc 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-size:3rem;opacity:0.4;
+}
+
+/* WERTE */
+#werte{background:var(--white)}
+.werte-header{text-align:center;max-width:640px;margin:0 auto 4rem}
+.werte-header .sec-label{justify-content:center}
+.werte-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;
+}
+.wert-card{
+  background:var(--card-bg);
+  border-radius:12px;
+  padding:2rem 1.8rem;
+  transition:transform 0.2s, box-shadow 0.2s;
+}
+.wert-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,0.07)}
+.wert-icon{
+  width:44px;height:44px;
+  background:rgba(232,87,30,0.12);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:1.4rem;
+  font-size:1.3rem;
+}
+.wert-card h3{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:0.6rem}
+.wert-card p{font-size:0.88rem;color:var(--muted);line-height:1.65}
+
+/* SYSTEM (dark section) */
+#system{
+  background:var(--dark-bg);
+  color:#fff;
+}
+#system h2{color:#fff}
+#system .sec-label{color:var(--orange)}
+#system .sec-label::before,#system .sec-label::after{background:var(--orange)}
+.system-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:auto auto;
+  gap:1.5rem;margin-top:3rem;
+}
+.sys-main{
+  grid-column:1;grid-row:1/3;
+  background:rgba(255,255,255,0.06);
+  border-radius:14px;padding:2.5rem;
+  display:flex;flex-direction:column;justify-content:space-between;
+  min-height:340px;position:relative;overflow:hidden;
+}
+.sys-main::before{
+  content:'';position:absolute;
+  top:50%;left:50%;
+  width:260px;height:260px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(232,87,30,0.15) 0%,transparent 70%);
+  transform:translate(-50%,-50%);
+}
+.sys-main-label{font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--orange);margin-bottom:0.8rem;display:flex;align-items:center;gap:0.5rem}
+.sys-main-label::before{content:'—';color:var(--orange)}
+.sys-main h3{font-family:'Syne',sans-serif;font-weight:800;font-size:1.6rem;color:#fff;line-height:1.2;margin-bottom:1rem;position:relative}
+.sys-main a{color:var(--orange);font-size:0.9rem;font-weight:600;text-decoration:none;position:relative}
+.sys-main a:hover{text-decoration:underline}
+.sys-stat{
+  background:rgba(255,255,255,0.06);
+  border-radius:14px;padding:1.6rem 2rem;
+}
+.sys-stat .num{font-family:'Syne',sans-serif;font-weight:800;font-size:2.2rem;color:#fff;margin-bottom:0.2rem}
+.sys-stat .lbl{font-size:0.85rem;color:rgba(255,255,255,0.45)}
+
+/* LEISTUNGEN */
+#leistungen{background:var(--bg)}
+.leistungen-header{max-width:640px;margin-bottom:4rem}
+.leistungen-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;
+}
+.leistung-card{
+  background:var(--white);border-radius:12px;padding:2rem 1.8rem;
+  border-bottom:3px solid transparent;
+  transition:border-color 0.25s,transform 0.2s;
+}
+.leistung-card:hover{border-bottom-color:var(--orange);transform:translateY(-2px)}
+.leistung-icon{
+  width:48px;height:48px;
+  background:rgba(232,87,30,0.1);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;margin-bottom:1.4rem;
+}
+.leistung-card h3{font-family:'Syne',sans-serif;font-weight:700;font-size:1.05rem;margin-bottom:0.65rem}
+.leistung-card p{font-size:0.88rem;color:var(--muted);line-height:1.7;margin-bottom:1.2rem}
+.ltags{display:flex;flex-wrap:wrap;gap:0.4rem}
+.ltag{font-size:0.72rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:var(--orange);border:1px solid rgba(232,87,30,0.25);padding:0.2rem 0.65rem;border-radius:20px}
+
+/* FAQ */
+#faq{background:var(--white)}
+.faq-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.faq-left h2{margin-bottom:1rem}
+.faq-left p{color:var(--muted);font-size:1rem;line-height:1.7}
+.faq-list{display:flex;flex-direction:column}
+.faq-item{border-bottom:1px solid rgba(0,0,0,0.08)}
+.faq-q{
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  padding:1.4rem 0;cursor:pointer;
+  font-family:'Syne',sans-serif;font-weight:700;font-size:0.97rem;
+  transition:color 0.2s;user-select:none;
+}
+.faq-q:hover{color:var(--orange)}
+.faq-ic{
+  min-width:26px;height:26px;border-radius:50%;
+  border:1.5px solid rgba(0,0,0,0.12);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;color:var(--orange);
+  transition:transform 0.3s,border-color 0.2s,background 0.2s;
+}
+.faq-item.open .faq-ic{transform:rotate(45deg);border-color:var(--orange);background:var(--orange);color:#fff}
+.faq-a{
+  max-height:0;overflow:hidden;
+  transition:max-height 0.4s ease,padding 0.3s;
+  font-size:0.92rem;color:var(--muted);line-height:1.75;
+}
+.faq-item.open .faq-a{max-height:300px;padding-bottom:1.4rem}
+
+/* KONTAKT */
+#kontakt{
+  background:var(--dark-bg);
+  color:#fff;
+  position:relative;overflow:hidden;
+}
+#kontakt::before{
+  content:'';position:absolute;
+  top:-30%;right:-10%;width:500px;height:500px;
+  background:radial-gradient(circle,rgba(232,87,30,0.1) 0%,transparent 70%);
+  pointer-events:none;
+}
+#kontakt h2{color:#fff}
+#kontakt .sec-label{color:var(--orange)}
+#kontakt .sec-label::before,#kontakt .sec-label::after{background:var(--orange)}
+.kontakt-inner{
+  display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;
+}
+.kontakt-left h2{margin-bottom:1rem}
+.kontakt-left p{color:rgba(255,255,255,0.5);font-size:1rem;line-height:1.7;margin-bottom:2rem}
+.trust-list{display:flex;flex-direction:column;gap:0.7rem}
+.trust-item{display:flex;align-items:center;gap:0.7rem;font-size:0.88rem;color:rgba(255,255,255,0.6)}
+.trust-item::before{content:'✓';color:var(--orange);font-weight:700;font-size:0.9rem;flex-shrink:0}
+.lead-form{display:flex;flex-direction:column;gap:0.9rem}
+.fg{display:flex;flex-direction:column;gap:0.35rem}
+.fg label{font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.35)}
+.fg input{
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.1);
+  color:#fff;font-family:'Inter',sans-serif;font-size:1rem;
+  padding:0.9rem 1.1rem;border-radius:8px;outline:none;
+  transition:border-color 0.2s,background 0.2s;
+}
+.fg input:focus{border-color:var(--orange);background:rgba(232,87,30,0.06)}
+.fg input::placeholder{color:rgba(255,255,255,0.2)}
+.form-submit{
+  background:var(--orange);color:#fff;
+  font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;
+  padding:1.1rem;border-radius:8px;border:none;cursor:pointer;
+  margin-top:0.4rem;width:100%;
+  transition:background 0.2s,transform 0.15s;
+}
+.form-submit:hover{background:var(--orange-h);transform:translateY(-1px)}
+.form-note{font-size:0.78rem;color:rgba(255,255,255,0.25);text-align:center;margin-top:0.4rem}
+.success-msg{
+  display:none;
+  background:rgba(232,87,30,0.12);border:1px solid rgba(232,87,30,0.3);
+  border-radius:12px;padding:2.5rem;text-align:center;
+}
+.success-msg h3{font-family:'Syne',sans-serif;font-weight:800;font-size:1.4rem;color:var(--orange);margin-bottom:0.5rem}
+.success-msg p{color:rgba(255,255,255,0.5);font-size:0.95rem}
+
+/* FOOTER */
+footer{
+  background:var(--black);
+  padding:2.5rem 5%;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+}
+.footer-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;color:#fff}
+.footer-logo span{color:var(--orange)}
+.footer-links{display:flex;gap:1.8rem}
+.footer-links a{color:rgba(255,255,255,0.35);text-decoration:none;font-size:0.85rem;transition:color 0.2s}
+.footer-links a:hover{color:var(--orange)}
+.footer-copy{font-size:0.8rem;color:rgba(255,255,255,0.25)}
+
+/* ANIMATIONS */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.65s ease,transform 0.65s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+.reveal-d1{transition-delay:0.1s}
+.reveal-d2{transition-delay:0.2s}
+.reveal-d3{transition-delay:0.3s}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .nav-links{display:none}
+  h1{font-size:clamp(2.6rem,10vw,4rem)}
+  .cases-grid{grid-template-columns:1fr}
+  .werte-grid{grid-template-columns:1fr 1fr}
+  .leistungen-grid{grid-template-columns:1fr}
+  .prozess-step{grid-template-columns:1fr}
+  .step-img{min-height:160px}
+  .system-grid{grid-template-columns:1fr}
+  .sys-main{grid-row:auto}
+  .faq-inner{grid-template-columns:1fr}
+  .kontakt-inner{grid-template-columns:1fr}
+  footer{flex-direction:column;align-items:flex-start}
+  .footer-links{gap:1rem;flex-wrap:wrap}
+}
+@media(max-width:600px){
+  .werte-grid{grid-template-columns:1fr}
+  section{padding:5rem 5%}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 18 18"><path d="M3 15 L9 3 L15 15"/><path d="M6 10 h6"/></svg>
+    </div>
+    catapult<span style="color:var(--orange)">.</span>
+  </div>
+  <div class="nav-links nav-mobile-hide">
+    <a href="#prozess">Ablauf</a>
+    <a href="#leistungen">Leistungen</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <a href="#kontakt" class="nav-cta">Kontakt CTA</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-wave">
+    <svg viewBox="0 0 600 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 200 Q150 80 300 200 Q450 320 600 150" stroke="#d1cfc9" stroke-width="1.5" fill="none"/>
+      <path d="M0 240 Q150 120 300 240 Q450 360 600 190" stroke="#d1cfc9" stroke-width="1" fill="none"/>
+      <path d="M0 280 Q150 160 300 280 Q450 400 600 230" stroke="#d1cfc9" stroke-width="0.7" fill="none"/>
+    </svg>
+  </div>
+  <!-- Animated rising bars -->
+  <div class="hero-bars" aria-hidden="true">
+    <div class="hbar" style="height:60px;animation-delay:0.1s"></div>
+    <div class="hbar" style="height:90px;animation-delay:0.2s"></div>
+    <div class="hbar" style="height:130px;animation-delay:0.3s"></div>
+    <div class="hbar" style="height:100px;animation-delay:0.4s"></div>
+    <div class="hbar" style="height:170px;animation-delay:0.5s"></div>
+    <div class="hbar" style="height:140px;animation-delay:0.6s"></div>
+    <div class="hbar" style="height:210px;animation-delay:0.7s"></div>
+    <div class="hbar" style="height:180px;animation-delay:0.8s"></div>
+    <div class="hbar" style="height:240px;animation-delay:0.9s"></div>
+  </div>
+
+  <div class="hero-badge">
+    <div class="badge-avatars">
+      <div class="badge-avatar">MK</div>
+      <div class="badge-avatar">TF</div>
+    </div>
+    <span class="badge-text"><strong>+65.000.000 Views</strong> für unsere Kunden generiert</span>
+  </div>
+
+  <h1>Wir catapultieren<br><span class="o">deine Marke</span><br>nach vorne!</h1>
+  <p class="hero-sub">Strategie. Organisches Wachstum. Brandbuilding. Recruiting.</p>
+  <a href="#kontakt" class="btn-cta">Kostenloses Erstgespräch →</a>
+</section>
+
+<!-- LOGOS -->
+<div id="logos">
+  <span class="logos-label">Führende Unternehmen vertrauen darauf</span>
+  <div class="logos-track">
+    <span>adidas</span><span>Meta</span><span>Nike</span><span>Bosch</span><span>Apple</span><span>adidas</span><span>Meta</span><span>Nike</span><span>Bosch</span><span>Apple</span>
+    <span>adidas</span><span>Meta</span><span>Nike</span><span>Bosch</span><span>Apple</span><span>adidas</span><span>Meta</span><span>Nike</span><span>Bosch</span><span>Apple</span>
+  </div>
+</div>
+
+<!-- CASE STUDIES -->
+<section id="cases">
+  <div class="cases-header reveal">
+    <div class="sec-label">Erfolgsgeschichten</div>
+    <h2>Social-Media als Wachstumskanal.<br>Messbare Ergebnisse</h2>
+  </div>
+  <div class="cases-grid">
+    <div class="case-card reveal reveal-d1">
+      <div class="case-thumb">
+        <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+        <div class="case-views">1,1 Mio. Views</div>
+      </div>
+      <div class="case-body">
+        <h3>Ofenbauer in nur 2 Wochen vollständig ausgelastet</h3>
+        <ul class="case-bullets">
+          <li>Mit nur einem Drehtag im Monat</li>
+          <li>Strategie, Produktion und Posting komplett übernommen</li>
+          <li>Erste Ergebnisse in nur 48 Stunden nach Drehtag</li>
+        </ul>
+      </div>
+    </div>
+    <div class="case-card reveal reveal-d2">
+      <div class="case-thumb">
+        <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+        <div class="case-views">850 Tsd. Views</div>
+      </div>
+      <div class="case-body">
+        <h3>Handwerksbetrieb verdoppelt Anfragen in 6 Wochen</h3>
+        <ul class="case-bullets">
+          <li>Komplettes Rebranding auf Instagram & TikTok</li>
+          <li>Content-System mit 3 Posts pro Woche</li>
+          <li>Community von 0 auf 4.200 Follower aufgebaut</li>
+        </ul>
+      </div>
+    </div>
+    <div class="case-card reveal reveal-d3">
+      <div class="case-thumb">
+        <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+        <div class="case-views">2,3 Mio. Views</div>
+      </div>
+      <div class="case-body">
+        <h3>Coach skaliert auf 30 Neukunden / Monat durch Meta Ads</h3>
+        <ul class="case-bullets">
+          <li>Funnel-Aufbau + Ad Creatives komplett von uns</li>
+          <li>Cost per Lead unter 12 € im Durchschnitt</li>
+          <li>Skalierung von 500 € auf 5.000 € Monatsbudget</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="cases-cta reveal">
+    <a href="#kontakt" class="btn-outline">Alle Erfolgsgeschichten ansehen</a>
+  </div>
+</section>
+
+<!-- PROZESS -->
+<section id="prozess">
+  <div class="prozess-header reveal">
+    <div class="sec-label">Unser Prozess</div>
+    <h2>So startet unsere<br>Zusammenarbeit</h2>
+  </div>
+  <div class="prozess-steps">
+    <div class="prozess-step reveal">
+      <div class="step-content">
+        <div>
+          <div class="step-num">01 <span></span></div>
+          <h3>Bedarfsanalyse</h3>
+          <p>Direkt, persönlich, ehrlich. Wir arbeiten an deinem konkreten Setup — bis es sitzt. Mit klaren Next Steps in jeder Session.</p>
+          <div class="step-tags"><span class="stag">Persönlich</span><span class="stag">1:1 Call</span><span class="stag">45 Min.</span></div>
+        </div>
+      </div>
+      <div class="step-img"><div class="step-img-placeholder">📋</div></div>
+    </div>
+    <div class="prozess-step reveal">
+      <div class="step-content">
+        <div>
+          <div class="step-num">02 <span></span></div>
+          <h3>Content System</h3>
+          <p>Wir entwickeln deine individuelle Strategie, Tonalität und Content-Architektur. Dein System, das reproduzierbar Ergebnisse liefert.</p>
+          <div class="step-tags"><span class="stag">Strategie</span><span class="stag">Redaktionsplan</span><span class="stag">Branding</span></div>
+        </div>
+      </div>
+      <div class="step-img"><div class="step-img-placeholder">🎬</div></div>
+    </div>
+    <div class="prozess-step reveal">
+      <div class="step-content">
+        <div>
+          <div class="step-num">03 <span></span></div>
+          <h3>Produktion & Distribution</h3>
+          <p>Ein Drehtag im Monat reicht. Wir übernehmen Schnitt, Posting, Community und Ads. Du musst dich um nichts kümmern.</p>
+          <div class="step-tags"><span class="stag">Dreh</span><span class="stag">Schnitt</span><span class="stag">Posting</span></div>
+        </div>
+      </div>
+      <div class="step-img"><div class="step-img-placeholder">🚀</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WERTE -->
+<section id="werte">
+  <div class="werte-header reveal">
+    <div class="sec-label">Unsere Werte</div>
+    <h2>Was unsere Arbeit<br>wirklich antreibt</h2>
+  </div>
+  <div class="werte-grid">
+    <div class="wert-card reveal reveal-d1">
+      <div class="wert-icon">🧭</div>
+      <h3>Klare Strategie</h3>
+      <p>Wir handeln nie zufällig, sondern treffen Entscheidungen auf Basis klarer Strategien und definierter Ziele.</p>
+    </div>
+    <div class="wert-card reveal reveal-d2">
+      <div class="wert-icon">📈</div>
+      <h3>Messbare Wirkung</h3>
+      <p>Unser Fokus liegt auf Ergebnissen, die sichtbar sind und sich direkt in Wachstum und Performance übersetzen.</p>
+    </div>
+    <div class="wert-card reveal reveal-d3">
+      <div class="wert-icon">✏️</div>
+      <h3>Kreative Exzellenz</h3>
+      <p>Wir entwickeln Inhalte, die auffallen, im Kopf bleiben und Marken nachhaltig differenzieren.</p>
+    </div>
+    <div class="wert-card reveal reveal-d1">
+      <div class="wert-icon">⚙️</div>
+      <h3>Skalierbare Systeme</h3>
+      <p>Unsere Ansätze sind so aufgebaut, dass sie reproduzierbar funktionieren und langfristig wachsen können.</p>
+    </div>
+    <div class="wert-card reveal reveal-d2">
+      <div class="wert-icon">🔍</div>
+      <h3>Datenbasierte Entscheidungen</h3>
+      <p>Wir analysieren, testen und optimieren kontinuierlich, um aus Daten konkrete Maßnahmen abzuleiten.</p>
+    </div>
+    <div class="wert-card reveal reveal-d3">
+      <div class="wert-icon">🤝</div>
+      <h3>Partnerschaftlicher Ansatz</h3>
+      <p>Wir arbeiten eng mit unseren Kunden zusammen und verstehen uns als Teil ihres langfristigen Wachstums.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SYSTEM (dark) -->
+<section id="system">
+  <div class="reveal">
+    <div class="sec-label">Spezialität</div>
+    <h2>Unser einzigartiges<br>Social Media Blow Up System</h2>
+  </div>
+  <div class="system-grid">
+    <div class="sys-main reveal">
+      <div>
+        <div class="sys-main-label">Markenaufbau</div>
+        <h3>Relevanz, die<br>sichtbar wächst.</h3>
+      </div>
+      <a href="#kontakt">Mehr zu Social Brand Building →</a>
+    </div>
+    <div class="sys-stat reveal reveal-d1">
+      <div class="num">300+</div>
+      <div class="lbl">Skalierte Kampagnen</div>
+    </div>
+    <div class="sys-stat reveal reveal-d2">
+      <div class="num">15.000+</div>
+      <div class="lbl">Generierte Leads</div>
+    </div>
+    <div class="sys-stat reveal reveal-d3" style="grid-column:2">
+      <div class="num">35+</div>
+      <div class="lbl">Betreute Marken</div>
+    </div>
+  </div>
+</section>
+
+<!-- LEISTUNGEN -->
+<section id="leistungen">
+  <div class="leistungen-header reveal">
+    <div class="sec-label">Leistungen</div>
+    <h2>Alles aus einer Hand.<br><span class="o">Keine Kompromisse.</span></h2>
+  </div>
+  <div class="leistungen-grid">
+    <div class="leistung-card reveal reveal-d1">
+      <div class="leistung-icon">🎬</div>
+      <h3>Content Creation</h3>
+      <p>Professionelle Reels, Storys und Feed-Posts, die performen. Skript, Dreh, Schnitt — done-for-you. Content, der nicht aussieht wie Werbung, aber verkauft.</p>
+      <div class="ltags"><span class="ltag">Reels</span><span class="ltag">Stories</span><span class="ltag">Carousel</span></div>
+    </div>
+    <div class="leistung-card reveal reveal-d2">
+      <div class="leistung-icon">📢</div>
+      <h3>Meta Ads</h3>
+      <p>Zielgenaue Kampagnen für Instagram & Facebook. Wir bauen Funnels, testen Creatives und skalieren, was funktioniert. Dein Budget arbeitet.</p>
+      <div class="ltags"><span class="ltag">Instagram Ads</span><span class="ltag">Facebook Ads</span><span class="ltag">Retargeting</span></div>
+    </div>
+    <div class="leistung-card reveal reveal-d3">
+      <div class="leistung-icon">💬</div>
+      <h3>Community Management</h3>
+      <p>Deine Community wächst nur, wenn jemand sie pflegt. Wir beantworten Kommentare, DMs und bauen echte Beziehungen zu deiner Zielgruppe auf.</p>
+      <div class="ltags"><span class="ltag">DM-Management</span><span class="ltag">Kommentare</span><span class="ltag">Engagement</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="faq-inner">
+    <div class="faq-left reveal">
+      <div class="sec-label">FAQ</div>
+      <h2>Häufige<br><span class="o">Fragen.</span></h2>
+      <p style="margin-top:1rem">Du hast noch Fragen? Kein Problem — hier findest du die wichtigsten Antworten. Oder meld dich einfach direkt.</p>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <div class="faq-q">Wie lange dauert es, bis ich erste Ergebnisse sehe?<span class="faq-ic">+</span></div>
+        <div class="faq-a">Bei organischem Content zeigen sich erste messbare Ergebnisse nach 4–6 Wochen. Bei Meta Ads können erste Leads bereits in der ersten Woche einlaufen — je nach Budget und Zielgruppe.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Muss ich selbst viel Zeit investieren?<span class="faq-ic">+</span></div>
+        <div class="faq-a">Nein. Unser Modell ist done-for-you. Du nimmst am Strategie-Call teil, gibst Content frei und bekommst wöchentliche Reports. Ein Drehtag im Monat reicht.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Für wen ist Catapult Content geeignet?<span class="faq-ic">+</span></div>
+        <div class="faq-a">Wir arbeiten mit Selbstständigen, Coaches, Dienstleistern und KMUs, die professionell auf Social Media wachsen wollen — ohne sich selbst darum kümmern zu müssen.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Was kostet eine Zusammenarbeit?<span class="faq-ic">+</span></div>
+        <div class="faq-a">Das hängt von deinen Zielen und dem Umfang ab. Im kostenlosen Erstgespräch analysieren wir deine Situation und machen dir ein individuelles Angebot.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Gibt es eine Mindestvertragslaufzeit?<span class="faq-ic">+</span></div>
+        <div class="faq-a">Wir starten mit einem 3-Monats-Onboarding, damit wir echte Ergebnisse liefern können. Danach monatlich kündbar.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT / LEAD FORM -->
+<section id="kontakt">
+  <div class="kontakt-inner">
+    <div class="kontakt-left reveal">
+      <div class="sec-label">Kostenlos starten</div>
+      <h2>Jetzt kostenloses<br><span class="o">Erstgespräch</span> sichern.</h2>
+      <p>In 30 Minuten analysieren wir deine aktuelle Social-Media-Präsenz und zeigen dir, was möglich ist — ohne Verkaufsdruck.</p>
+      <div class="trust-list">
+        <div class="trust-item">Kein Abo, keine versteckten Kosten</div>
+        <div class="trust-item">Antwort innerhalb von 24 Stunden</div>
+        <div class="trust-item">Individuelles Angebot nach dem Gespräch</div>
+        <div class="trust-item">100% kostenlos & unverbindlich</div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="lead-form" id="leadForm">
+        <div class="fg">
+          <label for="name">Dein Name</label>
+          <input type="text" id="name" placeholder="Max Mustermann"/>
+        </div>
+        <div class="fg">
+          <label for="email">E-Mail-Adresse</label>
+          <input type="email" id="email" placeholder="max@beispiel.de"/>
+        </div>
+        <div class="fg">
+          <label for="phone">Telefonnummer</label>
+          <input type="tel" id="phone" placeholder="+49 123 456789"/>
+        </div>
+        <button class="form-submit" onclick="submitForm()">Kostenloses Gespräch anfragen →</button>
+        <p class="form-note">🔒 Deine Daten sind sicher. Kein Spam.</p>
+      </div>
+      <div class="success-msg" id="successMsg">
+        <h3>🚀 Anfrage erhalten!</h3>
+        <p>Wir melden uns innerhalb von 24 Stunden bei dir.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">catapult<span>.</span></div>
+  <div class="footer-links">
+    <a href="/impressum">Impressum</a>
+    <a href="/datenschutz">Datenschutz</a>
+    <a href="/agb">AGB</a>
+    <a href="mailto:hallo@catapultcontent.de">hallo@catapultcontent.de</a>
+  </div>
+  <div class="footer-copy">© 2025 Catapult Content. Alle Rechte vorbehalten.</div>
+</footer>
+
+<script>
+// FAQ
+document.querySelectorAll('.faq-q').forEach(q=>{
+  q.addEventListener('click',()=>{
+    const item=q.parentElement;
+    const isOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!isOpen)item.classList.add('open');
+  });
+});
+
+// Scroll reveal
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// Form
+function submitForm(){
+  const name=document.getElementById('name').value.trim();
+  const email=document.getElementById('email').value.trim();
+  if(!name||!email){alert('Bitte fülle Name und E-Mail aus.');return;}
+  document.getElementById('leadForm').style.display='none';
+  document.getElementById('successMsg').style.display='block';
+}
+</script>
+</body>
+</html>
